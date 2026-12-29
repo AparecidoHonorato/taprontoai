@@ -3,54 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaprontoAI</title>
+    <title>TáPronto?</title>
     <style>
-        .campo {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-width: 300px;
-            margin-bottom: 12px;
-        }
-
-        .campo label {
-            font-weight: bold;
-        }
-
-        .campo input {
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 16px;
-        }
-
-        .botoes {
-            display: flex;
-            gap: 10px;
-            margin-top: 8px;
-        }
-
-        .botoes button {
-            padding: 10px 16px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .salvar {
-            background: #198754;
-            color: white;
-        }
-
-        .cancelar {
-            background: #dc3545;
-            color: white;
-        }
+        *{box-sizing:border-box}
+        body{font-family:system-ui,Arial,sans-serif;background:linear-gradient(180deg,#eaf2ff,#f7f9fc);margin:0;padding:24px 16px 40px;color:#1f2937}
+        form{background:#fff;max-width:560px;margin:0 auto;padding:28px;border-radius:20px;box-shadow:0 12px 32px rgba(26,115,232,.14)}
+        h1{margin:0 0 4px;font-size:32px;color:#1a73e8}
+        h2{max-width:560px;margin:32px auto 12px;font-size:22px}
+        #lista-os{max-width:560px;margin:0 auto;padding:0;list-style:none}
+        #lista-os li{background:#fff;border-left:6px solid #34a853;border-radius:14px;padding:16px 18px;margin-bottom:12px;box-shadow:0 4px 16px rgba(0,0,0,.07);line-height:1.6}
+        .campo{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+        .campo label{font-weight:600;font-size:15px}
+        .campo input{width:100%;padding:13px 14px;border:1.5px solid #d0d7de;border-radius:12px;font-size:16px;background:#fbfcfe}
+        .campo input:focus{outline:none;border-color:#1a73e8;box-shadow:0 0 0 3px rgba(26,115,232,.18);background:#fff}
+        .botoes{display:flex;gap:12px;margin-top:20px}
+        .botoes button{flex:1;padding:14px;border:none;border-radius:12px;cursor:pointer;font-size:16px;font-weight:700}
+        .salvar{background:#1a73e8;color:#fff}
+        .salvar:hover{background:#155fc0}
+        .cancelar{background:#eef1f5;color:#374151}
     </style>
 </head>
 <body>
     <form id="form-os">
+        <h1 style="margin-top:0">TáPronto?</h1>
         <div class="campo">
             <label for="nome">Nome:</label>
             <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
@@ -71,7 +46,6 @@
             <label for="observacao">Observação:</label>
             <input type="text" id="observacao" name="observacao" placeholder="Digite sua observação">
         </div>
-        
         <div class="botoes">
             <button type="submit" class="salvar">Salvar OS</button>
             <button type="button" class="cancelar" id="cancelar">Cancelar</button>
@@ -83,7 +57,6 @@
         const form = document.getElementById("form-os");
         const cancelar = document.getElementById("cancelar");
         const lista = document.getElementById("lista-os");
-
         form.addEventListener("submit", function (event) {
             event.preventDefault();
             const nome = document.getElementById("nome").value;
@@ -91,17 +64,15 @@
             const aparelho = document.getElementById("aparelho").value;
             const defeito = document.getElementById("defeito").value;
             const observacao = document.getElementById("observacao").value;
-            const status = "recebido"; // Status inicial da OS
-            const codigo = "os-" + Math.floor(1000 + Math.random() * 9000); //gera os codigos
+            const status = "recebido";
+            const codigo = "os-" + Math.floor(1000 + Math.random() * 9000);
             const item = document.createElement("li");
             item.textContent = "Nome do Cliente: " + nome + " - Contato: " + contato + " - Aparelho: " + aparelho + " - Defeito: " + defeito + " - Observação: " + observacao + " - Status: " + status + " - Código: " + codigo;
             lista.appendChild(item);
         });
-
         cancelar.addEventListener("click", function () {
             form.reset();
         });
-
     </script>
 </body>
 </html>
