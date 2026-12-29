@@ -57,22 +57,24 @@
         const form = document.getElementById("form-os");
         const cancelar = document.getElementById("cancelar");
         const lista = document.getElementById("lista-os");
-        form.addEventListener("submit", function (event) {
-            event.preventDefault();
-            const nome = document.getElementById("nome").value;
-            const contato = document.getElementById("contato").value;
-            const aparelho = document.getElementById("aparelho").value;
-            const defeito = document.getElementById("defeito").value;
-            const observacao = document.getElementById("observacao").value;
-            const status = "recebido";
-            const codigo = "os-" + Math.floor(1000 + Math.random() * 9000);
+        function mostrar(os) {
             const item = document.createElement("li");
-            item.textContent = "Nome do Cliente: " + nome + " - Contato: " + contato + " - Aparelho: " + aparelho + " - Defeito: " + defeito + " - Observação: " + observacao + " - Status: " + status + " - Código: " + codigo;
+            item.textContent = "Nome do Cliente: " + os.nome + " - Contato: " + os.contato + " - Aparelho: " + os.aparelho + " - Defeito: " + os.defeito + " - Observação: " + (os.observacao || "") + " - Status: " + os.status + " - Código: " + os.codigo;
             lista.appendChild(item);
+        }
+        async function carregar() {
+            const r = await fetch("/os"); const dados = await r.json();
+            lista.innerHTML = ""; dados.forEach(mostrar);
+        }
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const dados = { nome: nome.value, contato: contato.value, aparelho: aparelho.value, defeito: defeito.value, observacao: observacao.value };
+            const r = await fetch("/os", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(dados) });
+            if (!r.ok) { alert("Não salvou, confere os campos"); return; }
+            form.reset(); carregar();
         });
-        cancelar.addEventListener("click", function () {
-            form.reset();
-        });
+        cancelar.addEventListener("click", () => form.reset());
+        carregar();
     </script>
 </body>
 </html>

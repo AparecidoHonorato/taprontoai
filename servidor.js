@@ -41,6 +41,12 @@ app.get('/os', (req, res) => {
     res.json(lista);
 });
 
+app.get('/os/:codigo', (req, res) => {
+    const os = db.prepare('SELECT * FROM os WHERE codigo = ?').get(req.params.codigo);
+    if (!os) return res.status(404).json({ erro: 'OS não encontrada' });
+    res.json(os);
+});
+
 app.listen(3000, () => {
     console.log('Servidor rodando na porta 3000');
 });
