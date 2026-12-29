@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaprontoAI</title>
     <style>
-        .campo-nome {
+        .campo {
             display: flex;
             flex-direction: column;
             gap: 8px;
@@ -13,11 +13,11 @@
             margin-bottom: 12px;
         }
 
-        .campo-nome label {
+        .campo label {
             font-weight: bold;
         }
 
-        .campo-nome input {
+        .campo input {
             padding: 10px;
             border: 1px solid #ccc;
             border-radius: 6px;
@@ -51,45 +51,57 @@
 </head>
 <body>
     <form id="form-os">
-        <div class="campo-nome">
+        <div class="campo">
             <label for="nome">Nome:</label>
             <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
         </div>
-        <div class="campo-nome">
+        <div class="campo">
             <label for="contato">Contato:</label>
-            <input type="text" id="contato" name="contato" placeholder="Digite seu contato">
+            <input type="text" id="contato" name="contato" placeholder="Digite seu contato" required>
         </div>
-        <div class="campo-nome">
+        <div class="campo">
             <label for="aparelho">Aparelho:</label>
-            <input type="text" id="aparelho" name="aparelho" placeholder="Digite o nome do aparelho">
+            <input type="text" id="aparelho" name="aparelho" placeholder="Digite o nome do aparelho" required>
         </div>
-        <div class="campo-nome">
+        <div class="campo">
             <label for="defeito">Defeito:</label>
-            <input type="text" id="defeito" name="defeito" placeholder="Digite o defeito">
+            <input type="text" id="defeito" name="defeito" placeholder="Digite o defeito" required>
         </div>
-        <div class="campo-nome">
+        <div class="campo">
             <label for="observacao">Observação:</label>
             <input type="text" id="observacao" name="observacao" placeholder="Digite sua observação">
         </div>
-
+        
         <div class="botoes">
             <button type="submit" class="salvar">Salvar OS</button>
             <button type="button" class="cancelar" id="cancelar">Cancelar</button>
         </div>
     </form>
-
+        <h2>OS Cadastradas</h2>
+        <ul id="lista-os"></ul>
     <script>
         const form = document.getElementById("form-os");
         const cancelar = document.getElementById("cancelar");
+        const lista = document.getElementById("lista-os");
 
         form.addEventListener("submit", function (event) {
             event.preventDefault();
-            alert("OS salva com sucesso!");
+            const nome = document.getElementById("nome").value;
+            const contato = document.getElementById("contato").value;
+            const aparelho = document.getElementById("aparelho").value;
+            const defeito = document.getElementById("defeito").value;
+            const observacao = document.getElementById("observacao").value;
+            const status = "recebido"; // Status inicial da OS
+            const codigo = "os-" + Math.floor(1000 + Math.random() * 9000); //gera os codigos
+            const item = document.createElement("li");
+            item.textContent = "Nome do Cliente: " + nome + " - Contato: " + contato + " - Aparelho: " + aparelho + " - Defeito: " + defeito + " - Observação: " + observacao + " - Status: " + status + " - Código: " + codigo;
+            lista.appendChild(item);
         });
 
         cancelar.addEventListener("click", function () {
             form.reset();
         });
+
     </script>
 </body>
 </html>
