@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaprontoAI</title>
+    <style>
+        .campo-nome {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 300px;
+            margin-bottom: 12px;
+        }
+
+        .campo-nome label {
+            font-weight: bold;
+        }
+
+        .campo-nome input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .botoes button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .salvar {
+            background: #198754;
+            color: white;
+        }
+
+        .cancelar {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <form id="form-os">
+        <div class="campo-nome">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+        </div>
+        <div class="campo-nome">
+            <label for="contato">Contato:</label>
+            <input type="text" id="contato" name="contato" placeholder="Digite seu contato">
+        </div>
+        <div class="campo-nome">
+            <label for="aparelho">Aparelho:</label>
+            <input type="text" id="aparelho" name="aparelho" placeholder="Digite o nome do aparelho">
+        </div>
+        <div class="campo-nome">
+            <label for="defeito">Defeito:</label>
+            <input type="text" id="defeito" name="defeito" placeholder="Digite o defeito">
+        </div>
+        <div class="campo-nome">
+            <label for="observacao">Observação:</label>
+            <input type="text" id="observacao" name="observacao" placeholder="Digite sua observação">
+        </div>
+
+        <div class="botoes">
+            <button type="submit" class="salvar">Salvar OS</button>
+            <button type="button" class="cancelar" id="cancelar">Cancelar</button>
+        </div>
+    </form>
+
+    <script>
+        const form = document.getElementById("form-os");
+        const cancelar = document.getElementById("cancelar");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            alert("OS salva com sucesso!");
+        });
+
+        cancelar.addEventListener("click", function () {
+            form.reset();
+        });
+    </script>
+</body>
+</html>
