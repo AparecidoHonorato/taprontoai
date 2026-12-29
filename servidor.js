@@ -15,10 +15,7 @@ db.exec(`
 `);
 const app = express();
 app.use(express.json());
-app.get('/', (req, res) => {
-    res.send('TáPronto? backend no ar!');
-});
-
+app.use(express.static(__dirname));
 app.post('/os', (req, res) => {
     const { nome, contato, aparelho, defeito, observacao } = req.body;
 
